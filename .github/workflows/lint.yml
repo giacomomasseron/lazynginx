@@ -19,7 +19,9 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: 'stable'
+          # Use the Go version from go.mod, not 'stable': golangci-lint is pinned
+          # and cannot load export data from Go releases newer than its own build.
+          go-version-file: go.mod
           cache: true
 
       - name: Run golangci-lint
