@@ -750,10 +750,15 @@ func AddSite(siteType string, siteName string) tea.Msg {
     server_name %s.local;
     root /var/www/%s;
 
-    index index.html index.htm index.php;
+    index index.html index.htm;
 
     location / {
         try_files $uri $uri/ =404;
+    }
+
+    # No PHP handler is configured: refuse .php files instead of serving their source.
+    location ~ \.php$ {
+        return 404;
     }
 }`, actualSiteName, actualSiteName)
 	}
